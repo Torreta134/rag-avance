@@ -1,0 +1,231 @@
+[
+  {
+    "doc_id": "DOC01",
+    "question": "What part of the Earth is composed of mostly of silicates of iron and magnesium?",
+    "answerable": true,
+    "gold_answers": [
+      "Earth's mantle",
+      "The Earth's mantle",
+      "mantle"
+    ],
+    "evidence_span": "The Earth's mantle, of much larger mass than the crust, is largely composed of silicates of magnesium and iron.",
+    "qid": "DEV01",
+    "split": "dev"
+  },
+  {
+    "doc_id": "DOC08",
+    "question": "How many men older than 18 are there for every 100 women?",
+    "answerable": true,
+    "gold_answers": [
+      "91.3"
+    ],
+    "evidence_span": "For every 100 females age 18 and over, there were 91.3 males.",
+    "qid": "DEV02",
+    "split": "dev"
+  },
+  {
+    "doc_id": "DOC03",
+    "question": "Who was Robert's son?",
+    "answerable": true,
+    "gold_answers": [
+      "Bohemond"
+    ],
+    "evidence_span": "A few years after the First Crusade, in 1107, the Normans under the command of Bohemond, Robert's son, landed in Valona and besieged Dyrrachium using the most sophisticated military equipment of the time, but to no avail.",
+    "qid": "DEV03",
+    "split": "dev"
+  },
+  {
+    "doc_id": "DOC05",
+    "question": "When did Germanic tribes cross the Rhine to migrate?",
+    "answerable": true,
+    "gold_answers": [
+      "5th century",
+      "Migration period"
+    ],
+    "evidence_span": "Germanic tribes crossed the Rhine in the Migration period, by the 5th century establishing the kingdoms of Francia on the Lower Rhine, Burgundy on the Upper Rhine and Alemannia on the High Rhine.",
+    "qid": "DEV04",
+    "split": "dev"
+  },
+  {
+    "doc_id": "DOC03",
+    "question": "What river was Petrela located by?",
+    "answerable": true,
+    "gold_answers": [
+      "Deabolis",
+      "the river Deabolis"
+    ],
+    "evidence_span": "Meanwhile, they occupied Petrela, the citadel of Mili at the banks of the river Deabolis, Gllavenica (Ballsh), Kanina and Jericho.",
+    "qid": "DEV05",
+    "split": "dev"
+  },
+  {
+    "doc_id": "DOC06",
+    "question": "What theorem remains valid in unique Gaussian primes?",
+    "answerable": false,
+    "gold_answers": [],
+    "evidence_span": "",
+    "absence_justification": "El texto dice que el teorema fundamental de la aritmética vale en dominios de factorización única, pero no habla de \"primos gaussianos únicos\"; la pregunta cambia el concepto. (respuesta engañosa de SQuAD: ['The fundamental theorem of arithmetic'])",
+    "qid": "DEV06",
+    "split": "dev"
+  },
+  {
+    "doc_id": "DOC09",
+    "question": "What administrative division did Kublai leave unmodified?",
+    "answerable": true,
+    "gold_answers": [
+      "local",
+      "local administrative structure",
+      "local administrative structure of past Chinese dynasties"
+    ],
+    "evidence_span": "He restored the Imperial Secretariat and left the local administrative structure of past Chinese dynasties unchanged.",
+    "qid": "DEV07",
+    "split": "dev"
+  },
+  {
+    "doc_id": "DOC07",
+    "question": "In a virtual call system, the hosts have what responsibility?",
+    "answerable": false,
+    "gold_answers": [],
+    "evidence_span": "",
+    "absence_justification": "El texto dice que en el sistema de datagramas los hosts son responsables de la entrega ordenada; en el sistema de llamada virtual es la red quien garantiza la entrega secuenciada, y no se indica una responsabilidad de los hosts. (respuesta engañosa de SQuAD: ['the hosts have the responsibility to ensure orderly delivery of packets.'])",
+    "qid": "DEV08",
+    "split": "dev"
+  },
+  {
+    "doc_id": "DOC11",
+    "question": "Along with Stephenson and Walschaerts, what is an example of a simple motion?",
+    "answerable": true,
+    "gold_answers": [
+      "Joy"
+    ],
+    "evidence_span": "This expedient has since been generally considered satisfactory for most purposes and makes possible the use of the simpler Stephenson, Joy and Walschaerts motions.",
+    "qid": "DEV09",
+    "split": "dev"
+  },
+  {
+    "doc_id": "DOC01",
+    "question": "In what compound is oxygen found in small amounts in the atmosphere?",
+    "answerable": true,
+    "gold_answers": [
+      "carbon dioxide"
+    ],
+    "evidence_span": "Oxygen is present in the atmosphere in trace quantities in the form of carbon dioxide (CO\n2).",
+    "qid": "DEV10",
+    "split": "dev"
+  },
+  {
+    "doc_id": "DOC10",
+    "question": "This person proposed explanations for the origins of earthquakes and the formation of mountains, what was his name?",
+    "answerable": true,
+    "gold_answers": [
+      "Ibn Sina"
+    ],
+    "evidence_span": "Drawing from Greek and Indian scientific literature that were not destroyed by the Muslim conquests, the Persian scholar Ibn Sina (Avicenna, 981–1037) proposed detailed explanations for the formation of mountains, the origin of earthquakes, and other topics central to modern geology, which provided an essential foundation for the later development of the science.",
+    "qid": "DEV11",
+    "split": "dev"
+  },
+  {
+    "doc_id": "DOC10",
+    "question": "What prompted Shen Kuo to believe the land was formed by erosion of the mountains?",
+    "answerable": true,
+    "gold_answers": [
+      "based on his observation of fossil animal shells in a geological stratum in a mountain hundreds of miles from the ocean",
+      "fossil animal shells",
+      "his observation of fossil animal shells"
+    ],
+    "evidence_span": "In China, the polymath Shen Kuo (1031–1095) formulated a hypothesis for the process of land formation: based on his observation of fossil animal shells in a geological stratum in a mountain hundreds of miles from the ocean, he inferred that the land was formed by erosion of the mountains and by deposition of silt.",
+    "qid": "DEV12",
+    "split": "dev"
+  },
+  {
+    "doc_id": "DOC07",
+    "question": "X.25 uses what type network type ",
+    "answerable": true,
+    "gold_answers": [
+      "UDP",
+      "User Datagram Protocol",
+      "the datagram model"
+    ],
+    "evidence_span": "The User Datagram Protocol (UDP) is an example of a datagram protocol.",
+    "qid": "DEV13",
+    "split": "dev"
+  },
+  {
+    "doc_id": "DOC06",
+    "question": "Of what form are rational primes?",
+    "answerable": true,
+    "gold_answers": [
+      "4k + 3",
+      "Z"
+    ],
+    "evidence_span": "prime elements in Z) of the form 4k + 3 are Gaussian primes, whereas rational primes of the form 4k + 1 are not.",
+    "qid": "DEV14",
+    "split": "dev"
+  },
+  {
+    "doc_id": "DOC03",
+    "question": "Who did Robert lead agains Dyrrachium in 1107?",
+    "answerable": false,
+    "gold_answers": [],
+    "evidence_span": "",
+    "absence_justification": "El texto dice que los normandos estaban bajo el mando de Bohemundo, hijo de Roberto; no dice que Roberto liderara a nadie en Dyrraquio en 1107. La pregunta atribuye el mando a Roberto. (respuesta engañosa de SQuAD: ['Normans'])",
+    "qid": "DEV15",
+    "split": "dev"
+  },
+  {
+    "doc_id": "DOC01",
+    "question": "What is CO? ",
+    "answerable": false,
+    "gold_answers": [],
+    "evidence_span": "",
+    "absence_justification": "El texto menciona el dióxido de carbono (CO2), pero no menciona el monóxido de carbono (CO) ni lo define; la pregunta cambia la fórmula. (respuesta engañosa de SQuAD: ['carbon dioxide'])",
+    "qid": "DEV16",
+    "split": "dev"
+  },
+  {
+    "doc_id": "DOC05",
+    "question": "Who is the hero who killed a dragon on the Drachenfels?",
+    "answerable": true,
+    "gold_answers": [
+      "Siegfried"
+    ],
+    "evidence_span": "This \"Germanic Heroic Age\" is reflected in medieval legend, such as the Nibelungenlied which tells of the hero Siegfried killing a dragon on the Drachenfels (Siebengebirge) (\"dragons rock\"), near Bonn at the Rhine and of the Burgundians and their court at Worms, at the Rhine and Kriemhild's golden treasure, which was thrown into the Rhine by Hagen.",
+    "qid": "DEV17",
+    "split": "dev"
+  },
+  {
+    "doc_id": "DOC09",
+    "question": "Who would have been the lowest-ranked class?",
+    "answerable": true,
+    "gold_answers": [
+      "Han Chinese",
+      "the Han Chinese"
+    ],
+    "evidence_span": "However, Kublai rejected plans to revive the Confucian imperial examinations and divided Yuan society into three, later four, classes with the Han Chinese occupying the lowest rank.",
+    "qid": "DEV18",
+    "split": "dev"
+  },
+  {
+    "doc_id": "DOC04",
+    "question": "Whose control of the UK's government helped fuel a desire for a Scottish Parliament?",
+    "answerable": true,
+    "gold_answers": [
+      "Conservative Party",
+      "the Conservative Party"
+    ],
+    "evidence_span": "Throughout the 1980s and 1990s, demand for a Scottish Parliament grew, in part because the government of the United Kingdom was controlled by the Conservative Party, while Scotland itself elected relatively few Conservative MPs.",
+    "qid": "DEV19",
+    "split": "dev"
+  },
+  {
+    "doc_id": "DOC04",
+    "question": "When was the Scottish Constitutional Convention held?",
+    "answerable": true,
+    "gold_answers": [
+      "1989"
+    ],
+    "evidence_span": "In the aftermath of the 1979 referendum defeat, the Campaign for a Scottish Assembly was initiated as a pressure group, leading to the 1989 Scottish Constitutional Convention with various organisations such as Scottish churches, political parties and representatives of industry taking part.",
+    "qid": "DEV20",
+    "split": "dev"
+  }
+]

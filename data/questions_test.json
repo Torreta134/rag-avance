@@ -1,0 +1,228 @@
+[
+  {
+    "doc_id": "DOC03",
+    "question": "Where did the Normans and Byzantines sign the peace treaty?",
+    "answerable": true,
+    "gold_answers": [
+      "Deabolis"
+    ],
+    "evidence_span": "Meanwhile, they occupied Petrela, the citadel of Mili at the banks of the river Deabolis, Gllavenica (Ballsh), Kanina and Jericho.",
+    "qid": "TEST01",
+    "split": "test"
+  },
+  {
+    "doc_id": "DOC11",
+    "question": "How is lap provided by overlapping the admission side port?",
+    "answerable": true,
+    "gold_answers": [
+      "lengthening rubbing surfaces",
+      "lengthening rubbing surfaces of the valve"
+    ],
+    "evidence_span": "The usual compromise solution has been to provide lap by lengthening rubbing surfaces of the valve in such a way as to overlap the port on the admission side, with the effect that the exhaust side remains open for a longer period after cut-off on the admission side has occurred.",
+    "qid": "TEST02",
+    "split": "test"
+  },
+  {
+    "doc_id": "DOC08",
+    "question": "How many of Jacksonville city's residents are older than eighteen?",
+    "answerable": false,
+    "gold_answers": [],
+    "evidence_span": "",
+    "absence_justification": "El texto da porcentajes por tramo de edad (23,9 % menores de 18, etc.) pero no indica cuántos habitantes tienen más de 18 años ni la población total; solo se podría estimar sumando tramos, y no hay una cifra explícita. (respuesta engañosa de SQuAD: ['23.9%'])",
+    "qid": "TEST03",
+    "split": "test"
+  },
+  {
+    "doc_id": "DOC02",
+    "question": "When was the study on sequenced Y genomes published?",
+    "answerable": true,
+    "gold_answers": [
+      "October 2011"
+    ],
+    "evidence_span": "pestis that may no longer exist.\" A study published in Nature in October 2011 sequenced the genome of Y.",
+    "qid": "TEST04",
+    "split": "test"
+  },
+  {
+    "doc_id": "DOC12",
+    "question": "What Republic has maintained its control of Iran?",
+    "answerable": true,
+    "gold_answers": [
+      "Islamic",
+      "The Islamic Republic"
+    ],
+    "evidence_span": "The Islamic Republic has also maintained its hold on power in Iran in spite of US economic sanctions, and has created or assisted like-minded Shia terrorist groups in Iraq, Egypt, Syria, Jordan (SCIRI) and Lebanon (Hezbollah) (two Muslim countries that also have large Shiite populations).",
+    "qid": "TEST05",
+    "split": "test"
+  },
+  {
+    "doc_id": "DOC06",
+    "question": "What form do complex Gaussian integers have? ",
+    "answerable": true,
+    "gold_answers": [
+      "a + bi"
+    ],
+    "evidence_span": "An example of such a domain is the Gaussian integers Z[i], that is, the set of complex numbers of the form a + bi where i denotes the imaginary unit and a and b are arbitrary integers.",
+    "qid": "TEST06",
+    "split": "test"
+  },
+  {
+    "doc_id": "DOC04",
+    "question": "The Campaign for Constitutional Convention was initiated as what type of group?",
+    "answerable": false,
+    "gold_answers": [],
+    "evidence_span": "",
+    "absence_justification": "El texto dice que la Campaign for a Scottish Assembly se inició como grupo de presión; el nombre de la pregunta (\"Campaign for Constitutional Convention\") no aparece, y la Convención Constitucional fue el resultado posterior, no un grupo que se inició así. (respuesta engañosa de SQuAD: ['pressure'])",
+    "qid": "TEST07",
+    "split": "test"
+  },
+  {
+    "doc_id": "DOC05",
+    "question": "What did Germanic tribes establish with help from the Rhine?",
+    "answerable": true,
+    "gold_answers": [
+      "kingdoms"
+    ],
+    "evidence_span": "Germanic tribes crossed the Rhine in the Migration period, by the 5th century establishing the kingdoms of Francia on the Lower Rhine, Burgundy on the Upper Rhine and Alemannia on the High Rhine.",
+    "qid": "TEST08",
+    "split": "test"
+  },
+  {
+    "doc_id": "DOC02",
+    "question": "What was Schuenemann's first name?",
+    "answerable": false,
+    "gold_answers": [],
+    "evidence_span": "",
+    "absence_justification": "El texto solo menciona el apellido \"Schuenemann\" (como Schuenemann et al.) y el apellido Haensch; no da ningún nombre de pila de Schuenemann. (respuesta engañosa de SQuAD: ['Haensch'])",
+    "qid": "TEST09",
+    "split": "test"
+  },
+  {
+    "doc_id": "DOC07",
+    "question": "WHat does UserDatagram Protocol gaurentee",
+    "answerable": true,
+    "gold_answers": [
+      "In the virtual call system, the network guarantees sequenced delivery of data to the host",
+      "sequenced delivery of data",
+      "sequenced delivery of data to the host"
+    ],
+    "evidence_span": "In the virtual call system, the network guarantees sequenced delivery of data to the host.",
+    "qid": "TEST10",
+    "split": "test"
+  },
+  {
+    "doc_id": "DOC08",
+    "question": "What portion of households in Jacksonville have only one person?",
+    "answerable": true,
+    "gold_answers": [
+      "29.7%"
+    ],
+    "evidence_span": "29.7% of all households were made up of individuals and 7.9% had someone living alone who was 65 years of age or older.",
+    "qid": "TEST11",
+    "split": "test"
+  },
+  {
+    "doc_id": "DOC05",
+    "question": "When did the \"Germanic Heroic Age\" end?",
+    "answerable": false,
+    "gold_answers": [],
+    "evidence_span": "",
+    "absence_justification": "El texto dice que en el siglo V las tribus germánicas establecieron reinos en el Rin y que esa \"Edad Heroica Germánica\" se refleja en leyendas; no indica cuándo terminó. (respuesta engañosa de SQuAD: ['5th century'])",
+    "qid": "TEST12",
+    "split": "test"
+  },
+  {
+    "doc_id": "DOC06",
+    "question": "What is one example of a unique factorization domain?",
+    "answerable": true,
+    "gold_answers": [
+      "Gaussian integers",
+      "Gaussian integers Z[i]",
+      "Gaussian integers Z[i],",
+      "the Gaussian integers Z[i]"
+    ],
+    "evidence_span": "An example of such a domain is the Gaussian integers Z[i], that is, the set of complex numbers of the form a + bi where i denotes the imaginary unit and a and b are arbitrary integers.",
+    "qid": "TEST13",
+    "split": "test"
+  },
+  {
+    "doc_id": "DOC02",
+    "question": "Where was the burial site used for testing located?",
+    "answerable": true,
+    "gold_answers": [
+      "East Smithfield",
+      "England"
+    ],
+    "evidence_span": "Based on genetic evidence derived from Black Death victims in the East Smithfield burial site in England, Schuenemann et al.",
+    "qid": "TEST14",
+    "split": "test"
+  },
+  {
+    "doc_id": "DOC02",
+    "question": "What is thought to have happened to the y. pestis that caused the black death?",
+    "answerable": true,
+    "gold_answers": [
+      "may no longer exist"
+    ],
+    "evidence_span": "pestis that may no longer exist.\" A study published in Nature in October 2011 sequenced the genome of Y.",
+    "qid": "TEST15",
+    "split": "test"
+  },
+  {
+    "doc_id": "DOC04",
+    "question": "What provided much of the basis for the structure of the Parliament in 1995?",
+    "answerable": true,
+    "gold_answers": [
+      "blueprint",
+      "the Convention"
+    ],
+    "evidence_span": "Publishing its blueprint for devolution in 1995, the Convention provided much of the basis for the structure of the Parliament.",
+    "qid": "TEST16",
+    "split": "test"
+  },
+  {
+    "doc_id": "DOC01",
+    "question": "What part of the Earth's geological structure is larger than the crust?",
+    "answerable": true,
+    "gold_answers": [
+      "The Earth's mantle",
+      "mantle"
+    ],
+    "evidence_span": "The Earth's mantle, of much larger mass than the crust, is largely composed of silicates of magnesium and iron.",
+    "qid": "TEST17",
+    "split": "test"
+  },
+  {
+    "doc_id": "DOC07",
+    "question": "WHen did ARPNET and SITA become operational",
+    "answerable": true,
+    "gold_answers": [
+      "1969"
+    ],
+    "evidence_span": "ARPANET and SITA HLN became operational in 1969.",
+    "qid": "TEST18",
+    "split": "test"
+  },
+  {
+    "doc_id": "DOC08",
+    "question": "How many of Jacksonville's city residents are younger than 18?",
+    "answerable": true,
+    "gold_answers": [
+      "23.9%"
+    ],
+    "evidence_span": "In the city, the population was spread out with 23.9% under the age of 18, 10.5% from 18 to 24, 28.5% from 25 to 44, 26.2% from 45 to 64, and 10.9% who were 65 years of age or older.",
+    "qid": "TEST19",
+    "split": "test"
+  },
+  {
+    "doc_id": "DOC12",
+    "question": "What type of sanctions has the US directed at Iran?",
+    "answerable": true,
+    "gold_answers": [
+      "economic"
+    ],
+    "evidence_span": "The Islamic Republic has also maintained its hold on power in Iran in spite of US economic sanctions, and has created or assisted like-minded Shia terrorist groups in Iraq, Egypt, Syria, Jordan (SCIRI) and Lebanon (Hezbollah) (two Muslim countries that also have large Shiite populations).",
+    "qid": "TEST20",
+    "split": "test"
+  }
+]
