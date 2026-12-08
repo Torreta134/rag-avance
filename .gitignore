@@ -1,0 +1,18 @@
+# Entornos y secretos
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Pesos de modelos y dataset crudo externo (ver data/raw/README.md)
+*.gguf
+*.bin
+*.safetensors
+*.pt
+data/dev-v2.0.json
+
+# Logs de prueba corta
+results/trial.jsonl
+results/trial.csv

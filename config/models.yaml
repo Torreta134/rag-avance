@@ -1,0 +1,52 @@
+# Configuración congelada de modelos y protocolo de inferencia (Avance RAG)
+protocol:
+  split: dev
+  n_questions: 20
+  n_answerable: 16
+  n_unanswerable: 4
+  n_runs: 2
+  prompt_file: config/prompt_v1.txt
+  prompt_sha256: 59f4c198b6b1a7247b47ba52ffeb29ab6d2d1e465752cc4760dc365006ad5ac2
+  prompt_sha_short: 59f4c198b6b1
+
+options:
+  temperature: 0
+  top_p: 0.9        # Fijado explícitamente; no aplicable en decodificación greedy (temperature=0)
+  top_k: 40         # Fijado explícitamente; no aplicable en decodificación greedy (temperature=0)
+  num_ctx: 4096
+  num_predict: 256
+  seed: 42
+
+models:
+  - tag: llama3.2:1b
+    name: Llama 3.2 1B
+    developer: Meta
+    ollama_id: baf6a787fdff
+    size_on_disk: 1.3 GB
+    family: llama
+    parameter_size: 1.2B
+    quantization: Q8_0
+    reasoning_mode: no aplicable
+    license: LLAMA 3.2 COMMUNITY LICENSE AGREEMENT (Release Date 2024-09-25)
+
+  - tag: gemma3:4b
+    name: Gemma 3 4B
+    developer: Google
+    ollama_id: 68ceab7e468a
+    size_on_disk: 3.4 GB
+    family: gemma3
+    parameter_size: 3.9B
+    quantization: Q4_K_M
+    reasoning_mode: no aplicable
+    license: Gemma Terms of Use (Last modified 2024-02-21)
+
+  - tag: qwen2.5:3b
+    name: Qwen 2.5 3B
+    developer: Alibaba Cloud
+    ollama_id: 357c53fb659c
+    size_on_disk: 1.9 GB
+    family: qwen2
+    parameter_size: 3.1B
+    quantization: Q4_K_M
+    reasoning_mode: no aplicable
+    license: Qwen RESEARCH LICENSE AGREEMENT (Release Date 2024-09-19)
