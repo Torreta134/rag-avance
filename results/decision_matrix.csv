@@ -1,4 +1,4 @@
-﻿model_tag,calidad_em_f1_w0.30,respaldo_documental_w0.20,abstencion_w0.20,latencia_inferencia_w0.15,recursos_ram_disco_w0.10,licencia_w0.05,puntaje_ponderado_5,ranking
-qwen2.5:3b,4.84,5.0,2.0,3.14,4.2,4.0,3.943,1
-gemma3:4b,3.66,4.6,1.0,3.07,2.7,4.0,3.149,2
-llama3.2:1b,3.04,1.4,1.0,5.0,4.8,4.0,2.822,3
+﻿model_tag,calidad,respaldo,abstencion,latencia,recursos,licencia,total,ranking
+qwen2.5:3b,4.11,3.75,2.0,2.73,3.74,3.0,3.31,1
+gemma3:4b,3.33,3.75,1.0,2.37,2.53,4.0,2.76,2
+llama3.2:1b,2.79,1.25,1.0,5.0,5.0,4.0,2.74,3

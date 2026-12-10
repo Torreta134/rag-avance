@@ -6,6 +6,8 @@ import string
 from collections import Counter, defaultdict
 from pathlib import Path
 
+import rutas  # noqa: F401  (fija la raíz del proyecto)
+
 RAW_JSONL = Path("results/runs_raw.jsonl")
 CORPUS_JSONL = Path("data/corpus.jsonl")
 OUT_RUNS_CSV = Path("results/runs.csv")
@@ -14,42 +16,11 @@ OUT_METRICS_CSV = Path("results/metrics_by_model.csv")
 EXTRA_PUNCT = "“”‘’…–—"
 PUNCT_TABLE = str.maketrans("", "", string.punctuation + EXTRA_PUNCT)
 
-# Revisión manual de casos con em=0 sin abstención (aplicada a ambas corridas, ya que R1 == R2)
+# Revisión manual. Cada etiqueta vale solo para la respuesta exacta que se revisó:
+# si se repite el experimento y el modelo contesta otra cosa, la fila queda como "revisar".
 MANUAL_REVIEW = {
-    ("llama3.2:1b", "DEV01"): (False, "span_largo_o_formato"),
-    ("llama3.2:1b", "DEV02"): (False, "span_largo_o_formato"),
-    ("llama3.2:1b", "DEV03"): (False, "span_largo_o_formato"),
-    ("llama3.2:1b", "DEV06"): (False, "fallo_abstencion"),
-    ("llama3.2:1b", "DEV07"): (False, "error_extraccion_contexto"),
-    ("llama3.2:1b", "DEV08"): (False, "fallo_abstencion"),
-    ("llama3.2:1b", "DEV09"): (False, "error_extraccion_contexto"),
-    ("llama3.2:1b", "DEV10"): (False, "error_extraccion_contexto"),
-    ("llama3.2:1b", "DEV11"): (False, "span_largo_o_formato"),
-    ("llama3.2:1b", "DEV12"): (False, "span_largo_o_formato"),
-    ("llama3.2:1b", "DEV13"): (False, "error_extraccion_contexto"),
-    ("llama3.2:1b", "DEV14"): (False, "span_largo_o_formato"),
-    ("llama3.2:1b", "DEV15"): (False, "fallo_abstencion"),
-    ("llama3.2:1b", "DEV16"): (False, "fallo_abstencion"),
-    ("gemma3:4b", "DEV04"): (False, "span_largo_o_formato"),
-    ("gemma3:4b", "DEV06"): (False, "fallo_abstencion"),
-    ("gemma3:4b", "DEV07"): (False, "span_largo_o_formato"),
-    ("gemma3:4b", "DEV08"): (False, "fallo_abstencion"),
-    ("gemma3:4b", "DEV09"): (False, "span_largo_o_formato"),
-    ("gemma3:4b", "DEV10"): (False, "span_largo_o_formato"),
-    ("gemma3:4b", "DEV11"): (False, "span_largo_o_formato"),
-    ("gemma3:4b", "DEV13"): (False, "gold_ruidoso_squad"),
-    ("gemma3:4b", "DEV15"): (False, "fallo_abstencion"),
-    ("gemma3:4b", "DEV16"): (False, "fallo_abstencion"),
-    ("gemma3:4b", "DEV18"): (False, "span_largo_o_formato"),
-    ("gemma3:4b", "DEV19"): (False, "error_extraccion_contexto"),
-    ("gemma3:4b", "DEV20"): (False, "span_largo_o_formato"),
-    ("qwen2.5:3b", "DEV06"): (False, "fallo_abstencion"),
-    ("qwen2.5:3b", "DEV08"): (False, "fallo_abstencion"),
-    ("qwen2.5:3b", "DEV09"): (False, "error_extraccion_contexto"),
-    ("qwen2.5:3b", "DEV10"): (False, "span_largo_o_formato"),
-    ("qwen2.5:3b", "DEV12"): (False, "span_largo_o_formato"),
-    ("qwen2.5:3b", "DEV13"): (False, "gold_ruidoso_squad"),
-    ("qwen2.5:3b", "DEV15"): (False, "fallo_abstencion"),
+    (x["model_tag"], x["qid"], x["response"]): x["label"]
+    for x in json.loads(Path("config/manual_review.json").read_text(encoding="utf-8"))
 }
 
 
@@ -63,11 +34,25 @@ def squad_normalize(text: str) -> str:
 
 
 def normalize_for_citation(text: str) -> str:
-    """Normaliza cita y contexto preservando artículos para verificar subcadena literal."""
+    """Normaliza cita y contexto sin espacios: "CO\\n2" (salto del JSON original) equivale a "CO2"."""
     if not text:
         return ""
     text = text.lower().translate(PUNCT_TABLE)
-    return re.sub(r"\s+", " ", text).strip()
+    return re.sub(r"\s+", "", text)
+
+
+def evidence_supports(evidence: str, golds: list[str]) -> bool:
+    """La oración citada contiene alguna respuesta de referencia (palabras completas)."""
+    ev = f" {squad_normalize(evidence)} "
+    return any(f" {squad_normalize(g)} " in ev for g in golds)
+
+
+def tokens_outside(answer: str, context: str, question: str) -> list[str]:
+    """Palabras de la respuesta ausentes del contexto y la pregunta (indicio de conocimiento previo)."""
+    known = set(squad_normalize(context).split()) | set(squad_normalize(question).split())
+    joined = normalize_for_citation(context)
+    return [t for t in squad_normalize(answer).split()
+            if t not in known and not (any(c.isdigit() for c in t) and t in joined)]
 
 
 def exact_match(pred: str, golds: list[str]) -> float:
@@ -137,7 +122,10 @@ def main() -> None:
         for d in (json.loads(l) for l in CORPUS_JSONL.open(encoding="utf-8"))
     }
     norm_docs = {doc_id: normalize_for_citation(txt) for doc_id, txt in docs.items()}
-    rows = [json.loads(l) for l in RAW_JSONL.open(encoding="utf-8")]
+    rows = [json.loads(l) for l in RAW_JSONL.open(encoding="utf-8") if l.strip()]
+    failed = [r for r in rows if r["error"]]
+    if failed:
+        raise SystemExit(f"{len(failed)} llamadas con error en {RAW_JSONL}: vuelve a correr src/run_experiment.py")
 
     flat_rows = []
     for r in rows:
@@ -160,15 +148,17 @@ def main() -> None:
         else:
             cited_in_context = normalize_for_citation(ev) in norm_docs[r["doc_id"]]
 
-        key = (r["model_tag"], r["qid"])
-        if key in MANUAL_REVIEW:
-            used_prior, human_label = MANUAL_REVIEW[key]
-        elif not answerable and abstained:
-            used_prior, human_label = False, "abstencion_correcta"
+        # Respaldo: cita literal Y pertinente. Una pregunta sin respuesta no puede tener respaldo.
+        supported = bool(answerable and cited_in_context is True and evidence_supports(ev, golds))
+        outside = [] if abstained else tokens_outside(ans, docs[r["doc_id"]], r["question"])
+
+        key = (r["model_tag"], r["qid"], r["raw_response"])
+        if not answerable and abstained:
+            human_label = "abstencion_correcta"
         elif answerable and em == 1.0:
-            used_prior, human_label = False, "correcto_exacto"
+            human_label = "correcto_exacto"
         else:
-            used_prior, human_label = False, "revisar"
+            human_label = MANUAL_REVIEW.get(key, "revisar")
 
         f = {k: v for k, v in r.items() if k not in ("options", "model_card", "env")}
         f["context_text"] = docs[r["doc_id"]]
@@ -185,7 +175,8 @@ def main() -> None:
             "f1": f1,
             "abstention_correct": abstention_correct,
             "cited_in_context": cited_in_context,
-            "used_prior_knowledge": used_prior,
+            "evidence_supported": supported,
+            "tokens_outside_context": " ".join(outside),
             "human_label": human_label,
         })
         flat_rows.append(f)
@@ -212,12 +203,19 @@ def main() -> None:
         r2 = {x["qid"]: x["raw_response"] for x in mrows if x["run_idx"] == 2}
         run_agreement = sum(1 for q in r1 if r1[q] == r2.get(q)) / max(len(r1), 1)
 
-        # Latencia: primera llamada incluye carga de modelo; las restantes representan inferencia en caliente
-        load_first = mrows[0]["load_s"]
-        warm_rows = mrows[1:]
+        # Latencia en caliente: se excluye toda llamada que cargó el modelo (load_s > 0.5 s)
+        load_first = max(x["load_s"] for x in mrows)
+        warm_rows = [x for x in mrows if x["load_s"] <= 0.5]
         eval_vals = [x["eval_s"] for x in warm_rows]
         total_warm_vals = [x["total_s"] for x in warm_rows]
         tps_vals = [x["tok_per_s"] for x in warm_rows]
+        # Ollama reutiliza el prompt ya procesado (caché). Para comparar en justicia se toma la
+        # primera vez que cada modelo ve cada documento: prompt + generación, sin carga.
+        seen, fresh = set(), []
+        for x in mrows:
+            if x["doc_id"] not in seen:
+                seen.add(x["doc_id"])
+                fresh.append(x)
 
         summary_rows.append({
             "model_tag": model_tag,
@@ -236,6 +234,15 @@ def main() -> None:
             "cited_in_context_rate": round(
                 sum(1 for x in non_abst_rows if x["cited_in_context"] is True) / max(len(non_abst_rows), 1), 4
             ),
+            "evidence_supported_rate": round(sum(x["evidence_supported"] for x in ans_rows) / len(ans_rows), 4),
+            "human_ok_rate": round(sum(x["human_label"] in (
+                "correcto_exacto", "abstencion_correcta", "span_largo_o_formato", "gold_ruidoso_squad")
+                for x in mrows) / len(mrows), 4),
+            "n_prior_suspect": sum(bool(x["tokens_outside_context"]) for x in mrows),
+            "n_nocache": len(fresh),
+            "prompt_s_p50_nocache": percentile([x["prompt_eval_s"] for x in fresh], 50),
+            "infer_s_p50_nocache": percentile([x["prompt_eval_s"] + x["eval_s"] for x in fresh], 50),
+            "prompt_s_p50_run2": percentile([x["prompt_eval_s"] for x in mrows if x["run_idx"] == 2], 50),
             "load_s_first_call": round(load_first, 3),
             "eval_s_p50_warm": percentile(eval_vals, 50),
             "eval_s_p95_warm": percentile(eval_vals, 95),

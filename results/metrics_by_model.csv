@@ -1,4 +1,4 @@
-﻿model_tag,n_total,n_errors,n_ctx_truncated,n_output_cut,run1_run2_match_rate,format_ok_rate,em_overall,f1_overall,em_answerable,f1_answerable,unanswerable_abstention_rate,over_abstention_rate,cited_in_context_rate,load_s_first_call,eval_s_p50_warm,eval_s_p95_warm,total_s_p50_warm,total_s_p95_warm,tok_per_s_p50_warm
-llama3.2:1b,40,0,0,0,1.0,0.0,0.3,0.4151,0.375,0.5188,0.0,0.0,0.1,4.014,0.87,3.228,2.039,4.526,13.0
-gemma3:4b,40,0,0,0,1.0,1.0,0.35,0.5819,0.4375,0.7274,0.0,0.0,0.9,10.123,4.425,7.608,10.007,16.147,9.61
-qwen2.5:3b,40,0,0,0,1.0,0.95,0.65,0.6929,0.75,0.8036,0.25,0.0,1.0,8.845,4.292,8.148,6.313,10.268,10.71
+﻿model_tag,n_total,n_errors,n_ctx_truncated,n_output_cut,run1_run2_match_rate,format_ok_rate,em_overall,f1_overall,em_answerable,f1_answerable,unanswerable_abstention_rate,over_abstention_rate,cited_in_context_rate,evidence_supported_rate,human_ok_rate,n_prior_suspect,n_nocache,prompt_s_p50_nocache,infer_s_p50_nocache,prompt_s_p50_run2,load_s_first_call,eval_s_p50_warm,eval_s_p95_warm,total_s_p50_warm,total_s_p95_warm,tok_per_s_p50_warm
+llama3.2:1b,40,0,0,0,1.0,0.0,0.3,0.4151,0.375,0.5188,0.0,0.0,0.1,0.0625,0.55,4,10,2.608,3.593,0.41,4.014,0.87,3.228,2.039,4.526,13.0
+gemma3:4b,40,0,0,0,1.0,1.0,0.35,0.5819,0.4375,0.7274,0.0,0.0,1.0,0.6875,0.75,0,10,5.912,10.48,6.258,10.123,4.425,7.608,10.007,16.147,9.61
+qwen2.5:3b,40,0,0,0,1.0,0.95,0.65,0.6929,0.75,0.8036,0.25,0.0,1.0,0.6875,0.8,0,10,3.74,8.331,0.528,8.845,4.292,8.148,6.313,10.268,10.71

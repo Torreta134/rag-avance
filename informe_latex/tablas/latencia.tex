@@ -1,0 +1,14 @@
+{\small
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Medición} & \textbf{\texttt{llama3.2:1b}} & \textbf{\texttt{gemma3:4b}} & \textbf{\texttt{qwen2.5:3b}} \\
+\midrule
+Carga del modelo (primera llamada) & 4,01\,s & 10,12\,s & 8,85\,s \\
+Lectura del prompt, documento nuevo (p50) & 2,61\,s & 5,91\,s & 3,74\,s \\
+Lectura del prompt, corrida 2 con caché (p50) & 0,41\,s & 6,26\,s & 0,53\,s \\
+Generación (p50) & 0,87\,s & 4,42\,s & 4,29\,s \\
+Generación (p95) & 3,23\,s & 7,61\,s & 8,15\,s \\
+\textbf{Inferencia total sin caché (p50)} & 3,59\,s & 10,48\,s & 8,33\,s \\
+Tokens por segundo (p50) & 13,0 & 9,6 & 10,7 \\
+\bottomrule
+\end{tabular}}

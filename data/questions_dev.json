@@ -158,7 +158,7 @@
       "4k + 3",
       "Z"
     ],
-    "evidence_span": "prime elements in Z) of the form 4k + 3 are Gaussian primes, whereas rational primes of the form 4k + 1 are not.",
+    "evidence_span": "Rational primes (i.e. prime elements in Z) of the form 4k + 3 are Gaussian primes, whereas rational primes of the form 4k + 1 are not.",
     "qid": "DEV14",
     "split": "dev"
   },

@@ -1,0 +1,5 @@
+* text=auto
+config/prompt_v1.txt -text
+*.jsonl text eol=lf
+*.png binary
+*.pdf binary

@@ -1,5 +1,7 @@
 import json
 
+import rutas  # noqa: F401  (fija la raíz del proyecto)
+
 docs = {d["doc_id"]: d for d in map(json.loads, open("data/corpus.jsonl", encoding="utf-8"))}
 
 for name in ("dev", "test"):

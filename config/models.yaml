@@ -27,6 +27,7 @@ models:
     parameter_size: 1.2B
     quantization: Q8_0
     reasoning_mode: no aplicable
+    license_score: 4   # 1-5: permite uso comercial con condiciones de Meta
     license: LLAMA 3.2 COMMUNITY LICENSE AGREEMENT (Release Date 2024-09-25)
 
   - tag: gemma3:4b
@@ -38,6 +39,7 @@ models:
     parameter_size: 3.9B
     quantization: Q4_K_M
     reasoning_mode: no aplicable
+    license_score: 4   # 1-5: permite uso comercial con restricciones de uso
     license: Gemma Terms of Use (Last modified 2024-02-21)
 
   - tag: qwen2.5:3b
@@ -49,4 +51,5 @@ models:
     parameter_size: 3.1B
     quantization: Q4_K_M
     reasoning_mode: no aplicable
+    license_score: 3   # 1-5: solo investigación / no comercial
     license: Qwen RESEARCH LICENSE AGREEMENT (Release Date 2024-09-19)

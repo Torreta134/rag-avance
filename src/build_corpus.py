@@ -1,7 +1,12 @@
-import json, random, re, hashlib
+import json, random, re, hashlib, sys
+from pathlib import Path
+
+import rutas  # noqa: F401  (fija la raíz del proyecto)
 
 SEED = 42
 random.seed(SEED)
+if not Path("data/dev-v2.0.json").exists():
+    sys.exit("Falta data/dev-v2.0.json (ver data/raw/README.md)")
 data = json.load(open("data/dev-v2.0.json", encoding="utf-8"))["data"]
 
 def norm(t): return re.sub(r"\s+", " ", t.strip().lower())
@@ -25,7 +30,7 @@ for title, p, ans, imp in cands:
 
 def sentence_of(ctx, start):
     pos = 0
-    for s in re.split(r"(?<=[.!?])\s+", ctx):
+    for s in re.split(r"(?<!\bi\.e\.)(?<!\bet al\.)(?<!\bY\.)(?:(?<=[.!?])|(?<=[.!?][\"”]))\s+", ctx):
         i = ctx.find(s, pos)
         if i <= start < i + len(s): return s
         pos = i + len(s)
@@ -37,7 +42,7 @@ for i, (title, p, ans, imp) in enumerate(chosen, 1):
     corpus.append({"doc_id": doc_id, "title": title, "text": p["context"].strip(),
                    "source": "SQuAD 2.0 dev-v2.0.json",
                    "url": "https://rajpurkar.github.io/SQuAD-explorer/",
-                   "access_date": "2026-12-06", "license": "CC BY-SA 4.0 (verificar en la fuente)"})
+                   "access_date": "2026-12-06", "license": "CC BY-SA 4.0"})
     k = 3 if i <= 8 else 2
     for q in random.sample(ans, k):
         golds = sorted({a["text"] for a in q["answers"]})
@@ -55,8 +60,17 @@ dev = answerable[:16] + unanswerable[:4]
 test = answerable[16:] + unanswerable[4:]
 for name, qs in (("dev", dev), ("test", test)):
     random.shuffle(qs)
+    # Conserva lo revisado a mano si el archivo ya existe
+    path = Path(f"data/questions_{name}.json")
+    prev = ({(q["doc_id"], q["question"]): q for q in json.loads(path.read_text(encoding="utf-8"))}
+            if path.exists() else {})
     for j, q in enumerate(qs, 1):
         q["qid"] = f"{name.upper()}{j:02d}"; q["split"] = name
+        old = prev.get((q["doc_id"], q["question"]), {})
+        if not old.get("absence_justification", "TODO").startswith("TODO"):
+            q["absence_justification"] = old["absence_justification"]
+        if old.get("evidence_reviewed"):
+            q["evidence_span"], q["evidence_reviewed"] = old["evidence_span"], True
     json.dump(qs, open(f"data/questions_{name}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
 with open("data/corpus.jsonl", "w", encoding="utf-8") as f:

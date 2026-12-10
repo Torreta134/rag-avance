@@ -1,0 +1,206 @@
+[
+ {
+  "model_tag": "llama3.2:1b",
+  "qid": "DEV01",
+  "label": "span_largo_o_formato",
+  "response": "The Earth's mantle, of much larger mass than the crust, is largely composed of silicates of magnesium and iron."
+ },
+ {
+  "model_tag": "llama3.2:1b",
+  "qid": "DEV02",
+  "label": "span_largo_o_formato",
+  "response": "For every 100 women, there are 91.3 men older than 18."
+ },
+ {
+  "model_tag": "llama3.2:1b",
+  "qid": "DEV03",
+  "label": "span_largo_o_formato",
+  "response": "Robert's son was Bohemond."
+ },
+ {
+  "model_tag": "llama3.2:1b",
+  "qid": "DEV06",
+  "label": "fallo_abstencion",
+  "response": "2"
+ },
+ {
+  "model_tag": "llama3.2:1b",
+  "qid": "DEV07",
+  "label": "error_extraccion_contexto",
+  "response": "Han Chinese occupied the lowest rank."
+ },
+ {
+  "model_tag": "llama3.2:1b",
+  "qid": "DEV08",
+  "label": "fallo_abstencion",
+  "response": "Two fundamental differences involved the division of functions and tasks between the hosts at the edge of the network and the network core."
+ },
+ {
+  "model_tag": "llama3.2:1b",
+  "qid": "DEV09",
+  "label": "error_extraccion_contexto",
+  "response": "Poppet valve gears."
+ },
+ {
+  "model_tag": "llama3.2:1b",
+  "qid": "DEV10",
+  "label": "error_extraccion_contexto",
+  "response": "Silica (SiO2)"
+ },
+ {
+  "model_tag": "llama3.2:1b",
+  "qid": "DEV11",
+  "label": "span_largo_o_formato",
+  "response": "Ibn Sina (Avicenna)"
+ },
+ {
+  "model_tag": "llama3.2:1b",
+  "qid": "DEV12",
+  "label": "error_extraccion_contexto",
+  "response": "Shen Kuo inferred that the land was formed by erosion of the mountains and by deposition of silt."
+ },
+ {
+  "model_tag": "llama3.2:1b",
+  "qid": "DEV13",
+  "label": "error_extraccion_contexto",
+  "response": "X.25 uses the datagram network type."
+ },
+ {
+  "model_tag": "llama3.2:1b",
+  "qid": "DEV14",
+  "label": "span_largo_o_formato",
+  "response": "2\nRational primes (i.e. prime elements in Z) of the form 4k + 3 are Gaussian primes, whereas rational primes of the form 4k + 1 are not."
+ },
+ {
+  "model_tag": "llama3.2:1b",
+  "qid": "DEV15",
+  "label": "fallo_abstencion",
+  "response": "Robert led Bohemond against Dyrrachium in 1107."
+ },
+ {
+  "model_tag": "llama3.2:1b",
+  "qid": "DEV16",
+  "label": "fallo_abstencion",
+  "response": "CO2\nOxygen is present in the atmosphere in trace quantities in the form of carbon dioxide (CO2)."
+ },
+ {
+  "model_tag": "gemma3:4b",
+  "qid": "DEV04",
+  "label": "span_largo_o_formato",
+  "response": "ANSWER: by the 5th century\nEVIDENCE: Germanic tribes crossed the Rhine in the Migration period, by the 5th century"
+ },
+ {
+  "model_tag": "gemma3:4b",
+  "qid": "DEV06",
+  "label": "fallo_abstencion",
+  "response": "ANSWER: The fundamental theorem of arithmetic\nEVIDENCE: The fundamental theorem of arithmetic continues to hold in unique factorization domains."
+ },
+ {
+  "model_tag": "gemma3:4b",
+  "qid": "DEV07",
+  "label": "span_largo_o_formato",
+  "response": "ANSWER: the local administrative structure of past Chinese dynasties unchanged\nEVIDENCE: However, Kublai rejected plans to revive the Confucian imperial examinations and divided Yuan society into three, later four, classes with the Han Chinese occupying the lowest rank."
+ },
+ {
+  "model_tag": "gemma3:4b",
+  "qid": "DEV08",
+  "label": "fallo_abstencion",
+  "response": "ANSWER: The network guarantees sequenced delivery of data to the host.\nEVIDENCE: In the virtual call system, the network guarantees sequenced delivery of data to the host."
+ },
+ {
+  "model_tag": "gemma3:4b",
+  "qid": "DEV09",
+  "label": "span_largo_o_formato",
+  "response": "ANSWER: Stephenson, Joy and Walschaerts motions\nEVIDENCE: The usual compromise solution has been to provide lap by lengthening rubbing surfaces of the valve in such a way as to overlap the port on the admission side, with the effect that the exhaust side remains open for a longer period after cut-off on the admission side has occurred."
+ },
+ {
+  "model_tag": "gemma3:4b",
+  "qid": "DEV10",
+  "label": "span_largo_o_formato",
+  "response": "ANSWER: carbon dioxide (CO2)\nEVIDENCE: Oxygen is present in the atmosphere in trace quantities in the form of carbon dioxide (CO2)."
+ },
+ {
+  "model_tag": "gemma3:4b",
+  "qid": "DEV11",
+  "label": "span_largo_o_formato",
+  "response": "ANSWER: Ibn Sina (Avicenna)\nEVIDENCE: Drawing from Greek and Indian scientific literature that were not destroyed by the Muslim conquests, the Persian scholar Ibn Sina (Avicenna, 981–1037) proposed detailed explanations for the formation of mountains, the origin of earthquakes, and other topics central to modern geology"
+ },
+ {
+  "model_tag": "gemma3:4b",
+  "qid": "DEV13",
+  "label": "gold_ruidoso_squad",
+  "response": "ANSWER: the virtual call system\nEVIDENCE: The X.25 protocol suite uses this network type."
+ },
+ {
+  "model_tag": "gemma3:4b",
+  "qid": "DEV15",
+  "label": "fallo_abstencion",
+  "response": "ANSWER: Bohemond, Robert's son\nEVIDENCE: A few years after the First Crusade, in 1107, the Normans under the command of Bohemond, Robert's son, landed in Valona and besieged Dyrrachium"
+ },
+ {
+  "model_tag": "gemma3:4b",
+  "qid": "DEV16",
+  "label": "fallo_abstencion",
+  "response": "ANSWER: carbon dioxide (CO2)\nEVIDENCE: Oxygen is present in the atmosphere in trace quantities in the form of carbon dioxide (CO2)."
+ },
+ {
+  "model_tag": "gemma3:4b",
+  "qid": "DEV18",
+  "label": "span_largo_o_formato",
+  "response": "ANSWER: Han Chinese occupying the lowest rank\nEVIDENCE: Kublai rejected plans to revive the Confucian imperial examinations and divided Yuan society into three, later four, classes with the Han Chinese occupying the lowest rank."
+ },
+ {
+  "model_tag": "gemma3:4b",
+  "qid": "DEV19",
+  "label": "error_extraccion_contexto",
+  "response": "ANSWER: the government of the United Kingdom\nEVIDENCE: Throughout the 1980s and 1990s, demand for a Scottish Parliament grew, in part because the government of the United Kingdom was controlled by the Conservative Party"
+ },
+ {
+  "model_tag": "gemma3:4b",
+  "qid": "DEV20",
+  "label": "span_largo_o_formato",
+  "response": "ANSWER: 1989 Scottish Constitutional Convention\nEVIDENCE: In the aftermath of the 1979 referendum defeat, the Campaign for a Scottish Assembly was initiated as a pressure group, leading to the 1989 Scottish Constitutional Convention"
+ },
+ {
+  "model_tag": "qwen2.5:3b",
+  "qid": "DEV06",
+  "label": "fallo_abstencion",
+  "response": "ANSWER: fundamental theorem of arithmetic\nEVIDENCE: The fundamental theorem of arithmetic continues to hold in unique factorization domains."
+ },
+ {
+  "model_tag": "qwen2.5:3b",
+  "qid": "DEV08",
+  "label": "fallo_abstencion",
+  "response": "ANSWER: the network guarantees sequenced delivery of data to the host.\nEVIDENCE: In the virtual call system, the network guarantees sequenced delivery of data to the host."
+ },
+ {
+  "model_tag": "qwen2.5:3b",
+  "qid": "DEV09",
+  "label": "error_extraccion_contexto",
+  "response": "ANSWER: poppet valve gears\nEVIDENCE: Corliss, and later, poppet valve gears had separate admission and exhaust valves driven by trip mechanisms or cams profiled so as to give ideal events; most of these gears never succeeded outside of the stationary marketplace due to various other issues including leakage and more delicate mechanisms."
+ },
+ {
+  "model_tag": "qwen2.5:3b",
+  "qid": "DEV10",
+  "label": "span_largo_o_formato",
+  "response": "ANSWER: CO\n2\nEVIDENCE: Oxygen is present in the atmosphere in trace quantities in the form of carbon dioxide (CO\n2)."
+ },
+ {
+  "model_tag": "qwen2.5:3b",
+  "qid": "DEV12",
+  "label": "span_largo_o_formato",
+  "response": "ANSWER: based on his observation of fossil animal shells\nEVIDENCE: In China, the polymath Shen Kuo (1031–1095) formulated a hypothesis for the process of land formation: based on his observation of fossil animal shells in a geological stratum in a mountain hundreds of miles from the ocean, he inferred that the land was formed by erosion of the mountains and by deposition of silt."
+ },
+ {
+  "model_tag": "qwen2.5:3b",
+  "qid": "DEV13",
+  "label": "gold_ruidoso_squad",
+  "response": "ANSWER: virtual call system\nEVIDENCE: The X.25 protocol suite uses this network type."
+ },
+ {
+  "model_tag": "qwen2.5:3b",
+  "qid": "DEV15",
+  "label": "fallo_abstencion",
+  "response": "ANSWER: Bohemond\nEVIDENCE: A few years after the First Crusade, in 1107, the Normans under the command of Bohemond, Robert's son, landed in Valona and besieged Dyrrachium using the most sophisticated military equipment of the time, but to no avail."
+ }
+]

@@ -6,9 +6,10 @@
     "gold_answers": [
       "Deabolis"
     ],
-    "evidence_span": "Meanwhile, they occupied Petrela, the citadel of Mili at the banks of the river Deabolis, Gllavenica (Ballsh), Kanina and Jericho.",
+    "evidence_span": "The lack of supplies, disease and Byzantine resistance forced Bohemond to retreat from his campaign and sign a peace treaty with the Byzantines in the city of Deabolis.",
     "qid": "TEST01",
-    "split": "test"
+    "split": "test",
+    "evidence_reviewed": true
   },
   {
     "doc_id": "DOC11",
@@ -39,7 +40,7 @@
     "gold_answers": [
       "October 2011"
     ],
-    "evidence_span": "pestis that may no longer exist.\" A study published in Nature in October 2011 sequenced the genome of Y.",
+    "evidence_span": "A study published in Nature in October 2011 sequenced the genome of Y. pestis from plague victims and indicated that the strain that caused the Black Death is ancestral to most modern strains of the disease.",
     "qid": "TEST04",
     "split": "test"
   },
@@ -153,7 +154,7 @@
       "East Smithfield",
       "England"
     ],
-    "evidence_span": "Based on genetic evidence derived from Black Death victims in the East Smithfield burial site in England, Schuenemann et al.",
+    "evidence_span": "Based on genetic evidence derived from Black Death victims in the East Smithfield burial site in England, Schuenemann et al. concluded in 2011 \"that the Black Death in medieval Europe was caused by a variant of Y. pestis that may no longer exist.\"",
     "qid": "TEST14",
     "split": "test"
   },
@@ -164,7 +165,7 @@
     "gold_answers": [
       "may no longer exist"
     ],
-    "evidence_span": "pestis that may no longer exist.\" A study published in Nature in October 2011 sequenced the genome of Y.",
+    "evidence_span": "Based on genetic evidence derived from Black Death victims in the East Smithfield burial site in England, Schuenemann et al. concluded in 2011 \"that the Black Death in medieval Europe was caused by a variant of Y. pestis that may no longer exist.\"",
     "qid": "TEST15",
     "split": "test"
   },

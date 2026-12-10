@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-09 22:45",
+  "cpu": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+  "os": "Windows-11-10.0.26300-SP0",
+  "n_preguntas": 3,
+  "ram_gb": 7.9,
+  "models": [
+    {
+      "model_tag": "llama3.2:1b",
+      "ollama_size_gb": 1.52,
+      "ollama_vram_gb": 0.0,
+      "rss_peak_gb": 1.67,
+      "system_delta_gb": 1.37
+    },
+    {
+      "model_tag": "gemma3:4b",
+      "ollama_size_gb": 2.89,
+      "ollama_vram_gb": 0.0,
+      "rss_peak_gb": 3.76,
+      "system_delta_gb": 2.57
+    },
+    {
+      "model_tag": "qwen2.5:3b",
+      "ollama_size_gb": 2.17,
+      "ollama_vram_gb": 0.0,
+      "rss_peak_gb": 2.26,
+      "system_delta_gb": 2.24
+    }
+  ]
+}
